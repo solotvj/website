@@ -1,0 +1,45 @@
+---
+// Where paper becomes screen: the grid's dots grow row by row until they join. The last radius covers a cell's corners.
+const radii = [1.6, 2.4, 3.6, 5.4, 7.6, 9.8, 11.8, 14.2];
+---
+
+<div class="halftone" aria-hidden="true">{radii.map((r, i) => <div style={`--to:${r}px;--i:${i}`} />)}</div>
+
+<style>
+  @property --r {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 1px;
+  }
+
+  .halftone {
+    height: calc(8 * var(--cell));
+    /* Hides the hairline some zoom levels leave between the last row and the screen. */
+    margin-bottom: -1px;
+    overflow: hidden;
+  }
+
+  .halftone div:first-child {
+    margin-top: calc(var(--cell) / -2);
+  }
+
+  .halftone div {
+    --r: var(--to);
+    /* Twice as tall as its row and overlapping, so big dots are not cut flat at the row's edge. */
+    height: calc(2 * var(--cell));
+    margin-bottom: calc(-1 * var(--cell));
+    background: radial-gradient(circle, var(--screen) calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)) 0 0 / var(--cell) calc(2 * var(--cell));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .halftone div {
+      animation: grow 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc((7 - var(--i)) * 70ms) backwards;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      --r: 1px;
+    }
+  }
+</style>

@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://solotvj.com.ar',
   base: '/',
   output: 'static',
+  // The rental system was retired in December 2026; old links land on the homepage.
+  redirects: { '/alquileres': '/' },
   i18n: {
     defaultLocale: defaultLang,
     locales: langs,

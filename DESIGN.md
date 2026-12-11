@@ -1,242 +1,341 @@
 ---
 name: Solotvj website
-description: A small, senior engineering studio's public site; calm by default, loud only in Expressive mode on the marketing pages.
-# Mirror only. The source of truth is design-system/tokens.css (and src/styles/loca.css for the three
-# Expressive-only colours). If a value here disagrees with those files, the files win; fix this mirror.
+description: Dot-grid notebook paper whose dots grow into a dark editor.
+# Mirror only. The source is src/styles/site.css, plus the scoped styles of each page and component.
+# If a value here disagrees with the code, the code wins; fix this file.
 colors:
-  accent-fill: "#2f5fe8"
-  accent: "#5b8cff"
-  on-accent: "#ffffff"
-  highlight: "#ffe14d"
-  bone: "#ecebe6"
-  ink-on-bone: "#0d0f12"
-  ink-on-bone-muted: "#3b4048"
-  paper: "#ffffff"
-  surface-000: "#0a0b0d"
-  surface-100: "#111317"
-  surface-200: "#181b21"
-  ink: "#ecebe6"
-  ink-muted: "#9ba1aa"
-  line: "#272b33"
+  paper: "#fcfdfd"
+  dot: "#c5ced8"
+  ink: "#1d2024"
+  ink-soft: "#5d646c"
+  blue: "#1f4fd0"
+  blue-deep: "#173ca0"
+  pale: "#f0f3f6"
+  line: "#d5dce3"
+  screen: "#14181e"
+  screen-panel: "#1d232c"
+  screen-line: "#353e4a"
+  screen-text: "#d7dde5"
+  screen-soft: "#8b95a3"
+  screen-heading: "#f0c674"
+  screen-key: "#cfa8f7"
+  screen-link: "#8db4ff"
 typography:
+  error:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(96px, 20vw, 200px)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  opening:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(46px, 7vw, 100px)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.04em"
+  opening-phone:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(36px, 11.4vw, 46px)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.04em"
+  preview-title:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "86px"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.04em"
+  preview-name:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "34px"
+    fontWeight: 700
+    lineHeight: "44px"
+    letterSpacing: "-0.03em"
   display:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(48px, 8vw, 112px)"
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(38px, 8vw, 64px)"
     fontWeight: 600
-    lineHeight: 0.95
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: "36px"
     letterSpacing: "-0.02em"
-  display-calm:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "44px"
+  name:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: "30px"
+    letterSpacing: "-0.03em"
+  editor-heading:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "26px"
     fontWeight: 600
-    lineHeight: 1.05
-  title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "36px"
+    lineHeight: "36px"
+    letterSpacing: "-0.02em"
+  headline-legal:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "26px"
     fontWeight: 600
-    lineHeight: 1
+    lineHeight: "34px"
     letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
-    fontSize: "22px"
-    fontWeight: 500
-    lineHeight: "32px"
-  body:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
-    fontSize: "18px"
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(19px, 1.6vw, 23px)"
     fontWeight: 400
+    lineHeight: 1.55
+  title:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
     lineHeight: "28px"
-  body-calm:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
+  body:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "19px"
+    fontWeight: 400
+    lineHeight: "30px"
+  editor-text:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "19px"
+    fontWeight: 400
+    lineHeight: "36px"
+  small:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: "26px"
-  label:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
-    fontSize: "13px"
-    fontWeight: 500
-    lineHeight: "16px"
-    letterSpacing: "0.08em"
+  table:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+  line-number:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "36px"
+  index:
+    fontFamily: "Onest, Helvetica Neue, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: "21px"
 rounded:
-  none: "0"
-  sm: "2px"
-  md: "6px"
-  full: "9999px"
+  focus: "4px"
+  radius: "6px"
 spacing:
   space-1: "4px"
   space-2: "8px"
   space-3: "12px"
   space-4: "16px"
-  space-5: "20px"
   space-6: "24px"
   space-10: "40px"
   space-16: "64px"
   space-24: "96px"
-  space-32: "128px"
+  cell: "20px"
+  row: "36px"
+  gutter: "clamp(20px, 7.8vw, 112px)"
 components:
-  button-blue:
-    backgroundColor: "{colors.accent-fill}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.none}"
-    padding: "0 32px"
-    height: "64px"
-  button-ink:
-    backgroundColor: "{colors.ink-on-bone}"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "0 32px"
-    height: "64px"
-  paper-card:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-on-bone}"
-    rounded: "{rounded.none}"
-  index-entry:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-on-bone}"
-    typography: "{typography.title}"
-    padding: "20px"
-  index-entry-hover:
-    backgroundColor: "{colors.accent-fill}"
-    textColor: "{colors.on-accent}"
-  bubble-business:
-    backgroundColor: "{colors.accent-fill}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.none}"
-    padding: "12px 16px"
-  bubble-customer:
-    backgroundColor: "{colors.bone}"
-    textColor: "{colors.ink-on-bone}"
-    rounded: "{rounded.none}"
-    padding: "12px 16px"
+  halftone:
+    backgroundColor: "{colors.screen}"
+    height: "160px"
+  editor:
+    backgroundColor: "{colors.screen}"
+    textColor: "{colors.screen-text}"
+    typography: "{typography.editor-text}"
+    padding: "40px clamp(20px, 7.8vw, 112px) 64px"
+  editor-heading:
+    textColor: "{colors.screen-heading}"
+    typography: "{typography.editor-heading}"
+  editor-step:
+    textColor: "{colors.screen-key}"
+  editor-link:
+    textColor: "{colors.screen-link}"
+  line-number:
+    textColor: "{colors.screen-soft}"
+    typography: "{typography.line-number}"
+  button:
+    textColor: "{colors.blue}"
+    rounded: "{rounded.radius}"
+    padding: "8px 16px"
+  button-hover:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+  button-active:
+    backgroundColor: "{colors.blue-deep}"
+    textColor: "{colors.paper}"
+  notice:
+    backgroundColor: "{colors.pale}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
+    padding: "16px 24px"
+  footer:
+    backgroundColor: "{colors.screen}"
+    textColor: "{colors.screen-text}"
+    typography: "{typography.small}"
+    padding: "40px clamp(20px, 7.8vw, 112px)"
 ---
+
 
 # Design System: Solotvj website
 
-This file records the system as it ships on this site. It is not the rulebook. The binding source is `design-system/`: `README.md` (brand, voice, colour, type, layout), `tokens.css` (every value), `expressive.md` (the loud mode), `patterns.md` (markup not yet in the bundle), `components/*.md`. Project rules are in `CLAUDE.md`. Where this file and those disagree, they win.
-
 ## Overview
 
-**Creative North Star: "The Studio Workbench"**
+**Creative North Star: "From notebook to screen"**
 
-The site has two modes and never mixes them on one page. Calm mode is the brand at rest: dark surfaces, warm off-white ink, hairlines, one blue that always means something. Legal pages and anything product-like use it. Expressive mode is for the public marketing pages, and on this site that means the homepage, `/asistente`, `/precios` and `/alquileres`. It is the same brand at full voice: a bone page, black, blue and yellow bands, 2px ink edges, square corners, hard offset shadows with no blur, and Barlow Condensed at poster scale with an italic punchline.
+You tell us the problem on paper, and it becomes software. The homepage opens on white dot-grid paper with two large sentences and one blue pencil line. The paper's own dots grow, row by row, until they join into a dark editor with line numbers and plain sentences.
 
-Expressive mode is loud in scale and tone, not in claims. What fills the frames is the work itself: a real example conversation, a screenshot of the rental system with demo data, a price you can calculate. Paper cards and screenshots sit on the bone as objects on a bench, tilted a degree or two and casting a hard shadow. Everything functional stays in Barlow, and the mono label is kept for status words, card headers and captions.
+The inner pages are text on clean paper; only the 404 page keeps the dots. All of them end in the same dots and the same dark screen. The look is sober: whatever does not inform is left out.
 
 **Key Characteristics:**
-- Bone ground with full-width ink, blue and yellow bands.
-- 2px ink strokes, square corners, hard offset shadows (no blur, no gradient, no glow).
-- Condensed bold headlines at 40 to 232px with one italic phrase in a contrasting colour.
-- White paper cards, tilted at most 2 degrees, holding the real product.
-- Several strong buttons per view are allowed; the copy stays plain.
-- Everything that moves stops under `prefers-reduced-motion`.
+- Paper above, screen below, and one transition between them.
+- One typeface, Onest.
+- One blue on paper; on the screen, each colour has one job.
+- One pencil line.
+- One animation, once, when the page opens.
 
 ## Colors
 
-One blue and one yellow on bone and ink; calm pages drop the yellow and the bone ground.
+Near-white and near-black with a pencil blue, then the colours of a code editor. There is no separate dark theme: the dark part is the screen, and every visitor sees both.
 
 ### Primary
-- **Working Blue** (`accent-fill`): the action colour. Primary buttons, the blue band, the business's chat bubble, the hover flood of an index row, the italic punchline on bone and yellow, the focus ring on bone.
-- **Signal Blue** (`accent`): the lighter blue for links, focus and the italic punchline on the black band, where `accent-fill` would be too dark.
+- **Pencil blue** (`blue`): links, the pencil line, button outlines, focus rings, selected text and the current section in the legal index. The pencil's SVG repeats the value because it can't read CSS variables.
+- **Pressed blue** (`blue-deep`): a button while it is pressed. Nothing else.
 
 ### Secondary
-- **Highlighter Yellow** (`highlight`, Expressive only, defined in `loca.css`): a band ground, the one odd row in a card (custom software in the homepage index), the sticker, the shadow under the ink button on the blue band, the punchline on the blue band, text selection.
+The editor's colours, used only on the screen.
+- **Heading yellow** (`screen-heading`): headings.
+- **Step violet** (`screen-key`): the name of each step.
+- **Link blue** (`screen-link`): links, focus rings and selected text. Also the line on the favicon.
 
 ### Neutral
-- **Bone** (`bone`): the Expressive page ground; text and outlines on the black band.
-- **Ink on Bone** (`ink-on-bone`): text, every 2px stroke, the default hard shadow, the black band.
-- **Muted Ink on Bone** (`ink-on-bone-muted`, defined in `loca.css`): secondary text on bone and paper.
-- **Paper** (`paper`, defined in `loca.css`): cards and inputs that sit on bone.
-- **Calm surfaces** (`surface-000`, `surface-100`, `surface-200`), **Ink** (`ink`), **Muted Ink** (`ink-muted`) and **Hairline** (`line`): the calm dark theme, as `design-system/README.md` describes.
+- **Paper** (`paper`): the page.
+- **Grid dot** (`dot`): the paper's dots.
+- **Ink** (`ink`): text, and the email link on the homepage.
+- **Soft ink** (`ink-soft`): secondary text, such as the language link, peso amounts and the legal index. 5.9:1 on paper.
+- **Pale** (`pale`): legal notices, table headers and the phone index.
+- **Line** (`line`): 1px rules and borders.
+- **Screen** (`screen`): the growing dots, the editor, and the footer on every page but the homepage.
+- **Panel** (`screen-panel`, with a 1px `screen-line` above): the homepage footer only, so it reads as separate from the editor.
+- **Screen text** (`screen-text`): sentences on the screen.
+- **Screen grey** (`screen-soft`): line numbers and the footer note. 5.9:1 on the screen, 5.2:1 on the panel.
 
 ### Named Rules
-**The Ground Decides Rule.** Colour follows the band. On bone and yellow: ink text, ink shadow, `accent-fill` punchline. On blue: white text, yellow punchline, white focus ring. On black: bone text and outlines, `accent` punchline.
+**The One Job Rule.** On the screen, yellow means heading, violet means step and blue means link. Don't use one of them for anything else, or add a colour without a job.
 
-**The Three Extras Rule.** Expressive mode may use only `highlight`, `paper` and `ink-on-bone-muted` beyond `tokens.css`. A new colour is a design-system change, not a page decision.
+The Data Fiscal badge in the footer keeps its own colours because ARCA issues it.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with Arial Narrow), 600, roman and italic
-**Body Font:** Barlow (with Helvetica Neue, Arial), 400 to 600
-**Label/Mono Font:** JetBrains Mono (with ui-monospace, Menlo)
+**Font:** Onest, with Helvetica Neue, Arial and sans-serif as fallbacks. One variable file (100 to 900), self-hosted in `src/fonts/`.
 
-**Character:** A narrow, bold grotesque at poster size, like street signage and shop posters, against its own wider sibling for reading. Chosen on 2026-11-19 over Instrument Serif, which reads as the default of AI-made sites. The mono is the engineering accent and stays small.
+**Character:** Plain and friendly. Tight letter spacing makes the large sizes solid; text sizes keep the font's own spacing. The weights are 400 for text, 600 for headings and emphasis, and 700 for the name, buttons, prices and bold text.
 
 ### Hierarchy
-- **Display** (600, `clamp(48px, 8vw, 112px)`, 0.95, -0.02em): Expressive headlines. Pages push it further where the line is the page (homepage promises at 16vw up to 132px on a phone-to-tablet range and 114px beside the index card; heroes on sibling pages up to 168px; prices up to 232px). Never below 40px.
-- **Title** (600 condensed, 36px, 1; 30px under 640px): product names inside the homepage index card.
-- **Lead** (500, 22px/32px, max 46ch): the paragraph under a band headline.
-- **Body** (400, 18px/28px in Expressive, 16px/26px in Calm): running copy, max about 40 to 52ch.
-- **Label** (500 mono, 13px in Expressive and 12px in Calm, 0.08em, uppercase): card headers, status words, field labels, captions.
-- Calm pages use the type classes in `tokens.css` unchanged.
+- **Error number** (600, 96 to 200px): "404".
+- **Opening** (600, 46 to 100px; 36 to 46px below 600px wide): the homepage's two sentences.
+- **Preview title and name** (86px and 34px): the fixed 1200 by 630 link preview, `og/template.html`. Not for pages.
+- **Display** (600, 38 to 64px): the title of an inner page.
+- **Headline** (600, 28px): sections of plain pages. Legal pages and the editor use 26px.
+- **Name** (700, 28px): "Solotvj" in the header.
+- **Lead** (400, 19 to 23px): the homepage's paragraph and contact links. WhatsApp is 600.
+- **Title** (600, 20px): subsections of legal pages.
+- **Body** (400, 19px on 30px): running text, at most 640px wide. In the editor it sits on 36px rows, at most 680px wide.
+- **Small** (400, 16px): the footer, legal tables and line numbers.
+- **Index** (400, 15px): the legal index. The smallest text on the site.
 
 ### Named Rules
-**The Italic Punchline Rule.** A display headline carries at most one italic phrase, and it is the point of the line ("Y respondemos."). The italic takes the band's contrast colour.
+**The One Typeface Rule.** Onest sets everything, the editor included. The editor look comes from line numbers and colour, not from a monospaced font.
+
+**The Lining Figures Rule.** `font` is set on `html` and `font-variant-numeric: lining-nums` on `body`. Don't merge them: the minifier puts `font` last, which resets the figures.
 
 ## Layout
 
-Content sits in a 1200px column with a fluid side gutter of `clamp(16px, 4vw, 32px)`. Expressive sections are full-bleed colour bands with `space-32` vertical padding on wide screens and `space-16` under 640px. Inside a band, copy and object split into two equal columns from 900px and stack below it, copy first. The homepage opening is its own grid: from 1000px the serif promises take the flexible column and the index card a 440px column on the right; below 1000px the card comes first, capped at 480px. Spacing uses only the `tokens.css` steps. Nothing scrolls sideways at 320px: rotated or offset objects stay inside the screen, and shadows step down to 6px on phones.
+Content sits in a centred column of 1216px plus the gutter (20 to 112px) on each side. The header, text, editor and footer share a left edge. The dots and the screen run the full width.
+
+- **Homepage:** header, two sentences, one paragraph (at most 620px), WhatsApp and email, then the growing dots, the editor and the footer.
+- **Plain pages:** one column of at most 640px, aligned left, with 64px above each section.
+- **Legal pages:** from 960px wide, a 260px index stays in view beside the text. Below that, it folds under the title and date.
+- **Footer:** one column, then three from 700px wide.
+- **Prices:** below 520px wide, each price goes under its label.
+
+Nothing scrolls sideways at 320px except a wide legal table, inside its own box. Header, contact and footer links are at least 44px tall; footer links drop to 32px from 700px wide.
+
+### Named Rules
+**The Shared Cell Rule.** The paper's dots and the growing dots use one 20px cell (`--cell`). The paper's grid is laid from its bottom left corner, so its last row meets the first growing row at any page height. It is one layer that runs up behind the header; don't give the header its own dots.
+
+**The Transition In View Rule.** On phones (below 600px wide) and in short windows (up to 760px tall), the homepage's spacing tightens so the dots start growing within the first view. At 320 by 568 only the first row shows, so there is no room for more text above it. Phones are tight at any height; otherwise the page would jump when the browser's bars hide.
+
+**The Clean Reading Rule.** Only the homepage and the 404 page have dots behind text. Long reading gets clean paper. On the dots, small text sits on a patch of plain paper that reaches 8px past it; large titles sit on the dots directly.
 
 ## Elevation & Depth
 
-Calm mode is flat: depth comes from the three surface steps and `line` hairlines, never shadows. Expressive mode uses hard offset shadows with zero blur, so objects read as cut paper on a board. The shadow is a solid copy of the object's outline shifted down and right. Its colour follows the ground.
-
-### Shadow Vocabulary
-- **Press** (`box-shadow: 6px 6px 0`): buttons at rest; screenshots and cards on phones.
-- **Lift** (`box-shadow: 8px 8px 0`): paper cards and the index card on smaller screens.
-- **Pin** (`box-shadow: 12px 12px 0`): the hero object of a band (chat card, screenshot, index card on desktop).
-- **Pressed** (`box-shadow: 2px 2px 0` with `translate(4px, 4px)`): a button on hover, pushed into its own shadow over 120ms.
-
-### Named Rules
-**The No Blur Rule.** Every shadow has zero blur and zero spread. A soft shadow, glow or gradient is outside this system in both modes.
+Flat. Nothing floats and there are no drop shadows. Depth is the change from paper to screen; smaller areas are separated by 1px lines and pale boxes. The `box-shadow` in the code only extends the plain paper behind small text.
 
 ## Shapes
 
-Expressive corners are square (`radius-none`); the only round thing is the sticker (`radius-full`). Every Expressive object has a 2px `ink-on-bone` stroke, and stacked rows inside a card are split by the same stroke. Calm mode keeps the nearly square `radius-sm` and `radius-md`. Tilts are small and fixed: paper cards and screenshots at 1 to 2 degrees, the sticker at 12 degrees.
+- **Dots:** plain circles on the 20px cell.
+- **Boxes:** buttons, notices, tables and the phone index have gently rounded corners (6px). Buttons have a 2px blue border; the rest, a 1px line.
+- **Focus ring:** 3px, set 3px away, with 4px corners. In the legal index it goes inside the link, because the scrolling list would cut it off.
+- **Pencil line:** straight, with the grain and slightly uneven edge of a pencil.
 
-**The Two Degrees Rule.** Only objects tilt (a paper card, a screenshot, the sticker), never text columns or bands, and nothing but the sticker passes 2 degrees.
+The favicon is a paper-coloured "S" in Onest Bold over a light blue line, on a rounded square in the screen colour. There is no logo mark; the name is the logo, set in Onest Bold, and its "S" carries the favicon’s straight blue line underneath (`--blue` on paper).
 
 ## Components
 
-### Buttons
-- **Shape:** square, 2px ink stroke, 64px tall, 32px side padding, 20px/26px sans at 600.
-- **Blue:** `accent-fill` with white text and the Press shadow in ink.
-- **Ink:** `ink-on-bone` with bone text and a blue Press shadow; on the blue band its shadow turns yellow.
-- **On black:** outline and shadow turn bone.
-- **Hover / Focus:** the button moves 4px into its shadow, which shrinks to 2px (120ms; off under reduced motion). Focus is a 3px `accent-fill` outline with 3px offset on bone, white on the blue band.
-- **Text link beside a button:** 600 sans, underlined at a 4px offset, at least 44px to tap.
+### Halftone
+Where paper becomes screen: the signature of the site. Eight rows, 160px in all, whose dots grow from a radius of 1.6px to 14.2px, enough to cover a cell's corners.
+- **Overlap:** each row is drawn two cells tall and overlaps the next, so big dots are not cut flat.
+- **Motion:** once, at load, each dot grows from 1px in 1.1s. The row next to the screen starts first and each row above follows 70ms later. With reduced motion the dots are already at their final size.
+- **Place:** exactly one per page. The homepage puts it between the paper and the editor, and the footer is a lighter panel below the editor. Every other page gets it above the footer.
 
-### Cards / Containers
-- **Corner Style:** square.
-- **Background:** `paper` on bone; `highlight` for the one card or row that is not a standard product.
-- **Shadow Strategy:** Lift or Pin, in ink.
-- **Border:** 2px ink.
-- **Internal Padding:** `space-5` to `space-6`.
+### Editor
+Plain sentences on the screen, for how we work and what we have made.
+- **Rows:** every line is 36px tall, headings and blank lines included, so the numbers match the text however it wraps. Space inside the text comes in whole rows.
+- **Line numbers:** grey, aligned right, hidden from screen readers and not selectable.
+- **Narrow screens:** below 900px wide, an empty row separates the steps.
+
+**The No Code Rule.** The editor shows line numbers and colours, never code: no brackets, tags, commands or file names. Anyone has to be able to read it.
+
+### Pencil line
+**The One Pencil Line Rule.** The site has one pencil line, under "no cuesta nada" ("costs nothing") on the homepage. The favicon and the link previews repeat it. It doesn't underline links, headings or anything else. Its phrase never wraps.
+
+### Links
+Blue with a 1px underline set 5px below; 2px on hover. On the homepage WhatsApp is blue and semibold, and the email is ink, so WhatsApp comes first. The header name, the buttons and the legal index have no underline.
+
+### Buttons
+Outlined, for a request the visitor has to make, as on `/baja`. Equal choices get equal buttons.
+- **Shape:** 50px tall with one line of text, 16px side padding, 2px blue border, 6px corners, bold blue text.
+- **Hover:** filled blue with paper-coloured text, without a transition. **Pressed:** pressed blue.
 
 ### Navigation
-- **Header:** a 72px bar on bone with a 2px ink bottom stroke. The wordmark at 36px (44px target), then text links in 15px sans, underlined, and one ink contact pill. The price link stays on phones.
+- **Header:** the name on the left and, where the page exists in both languages, the other language on the right. There is no menu.
+- **Legal index:** numbered sections in soft ink with a 1px line on the left. The section being read turns to ink, with its number and line in blue.
+- **Footer:** always dark, with contact and the privacy policy under Solotvj, the assistant's terms and its two legal buttons under its own name, the Data Fiscal badge and the ownership note.
 
-### Index card (signature)
-A white paper card, tilted 1.5 degrees on desktop (1 degree below), with a black mono header and numbered rows split by 2px ink strokes. Each row is a link: mono number, condensed product name, drawn arrow in `accent-fill`, one sans line beneath. On hover and focus the whole row floods `accent-fill`, its text turns white and the arrow slides 6px right (250ms ease-out; off under reduced motion). One row may sit on yellow.
+### Price list
+Rows between 1px lines: label on the left, bold dollar price on the right, with the peso amount in soft ink beside it.
 
-### Example conversation (signature)
-A paper card tilted 2 degrees with the Pin shadow: a mono header with the title and a black time chip, then square bubbles with a 2px stroke. The customer bubble is bone, the business bubble `accent-fill` with white text. A centred mono caption says it is an example.
-
-### Product screenshot
-A real screen with demo data, framed by a 2px ink stroke, tilted 1.5 degrees with the Pin shadow (Press on phones), with a plain caption beneath saying what it shows. Phones get their own crop rather than a scaled-down desktop.
+### Notices and tables
+Legal notices sit in a pale box with a 1px line. Tables use the same border, with a pale header row.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every value from `design-system/tokens.css`, plus only `highlight`, `paper` and `ink-on-bone-muted` from `src/styles/loca.css`.
-- **Do** reuse the `.loca-*` classes (wrap, header, display, label, button variants, sticker) before writing page CSS.
-- **Do** let the ground set text, shadow and punchline colours (The Ground Decides Rule).
-- **Do** fill frames with the real product: example conversations, screenshots with demo data, the calculator.
-- **Do** keep the mono label to card headers, status words, field labels and captions.
-- **Do** stop every hover lift, ticker and slide under `prefers-reduced-motion`, and check 320px for sideways scroll.
+- **Do** use the variables in `src/styles/site.css` for colour, spacing, the cell and the radius.
+- **Do** keep every line in the editor 36px tall.
+- **Do** put small text on a clean patch when there are dots behind it.
+- **Do** check the homepage at 390 by 664 and 320 by 568 after changing its text or spacing: the growing dots must still show.
+- **Do** copy any change to the dot sizes, the opening or the pencil line into `og/template.html`, then regenerate `public/og-es.png` and `public/og-en.png`.
+- **Do** stop all motion under `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** mix Calm and Expressive on one page; legal and product screens stay Calm.
-- **Don't** use gradients, glows, blurred shadows or rounded corners in Expressive mode.
-- **Don't** tilt anything past 2 degrees except the sticker, or tilt text and bands.
-- **Don't** put more than one italic phrase in a headline.
-- **Don't** invent numbers, logos, testimonials or customers to fill a frame.
+- **Don't** show code. The user rejected it: the site must be easy for anyone.
+- **Don't** add doodles that mean nothing, diagrams that repeat the text, or crossed-out slogans. The user rejected all three.
+- **Don't** go back to a door plate. The user found it too impersonal.
+- **Don't** make it busier. "Too much going on" ruled out earlier versions.
+- **Don't** add a second pencil line, a second halftone or a second typeface.
+- **Don't** put dots behind long text.
+- **Don't** animate anything else on the homepage, or replay the dots on scroll.
+- **Don't** bring in styles from `design-system/`. It belongs to another product.

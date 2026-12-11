@@ -7,8 +7,8 @@ description: How Solotvj handles personal data in its automated WhatsApp assista
 
 # Privacy policy
 
-**Last updated:** 26 October 2026\
-**Version:** 2.6
+**Last updated:** 11 December 2026\
+**Version:** 2.7
 
 > English translation provided for convenience and for review by third parties such as
 > Meta Platforms. The operative version is the Spanish one at
@@ -279,7 +279,6 @@ the data for its own purposes or for model training:
 | Provider | Purpose | What it receives |
 |---|---|---|
 | **GitHub, Inc. (GitHub Pages)** | Hosting https://solotvj.com.ar | Visitor IP address and request data, in its server logs |
-| **Google LLC (Google Fonts)** | Serving the site's typefaces | Visitor IP address |
 
 
 ### 8.3 Disclosure on legal request

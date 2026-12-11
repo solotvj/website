@@ -1,6 +1,6 @@
 # Solotvj website
 
-Static landing page for [solotvj.com.ar](https://solotvj.com.ar), built with Astro and the design system in `design-system/` (read-only).
+Static website for [solotvj.com.ar](https://solotvj.com.ar), built with Astro. The look is described in `DESIGN.md` and lives in `src/styles/site.css`.
 
 ## Run locally
 

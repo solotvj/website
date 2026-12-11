@@ -1,9 +1,7 @@
 ---
 // Layout for Markdown legal pages (src/pages/*.md). Frontmatter: lang, title, description, optional paths.
 import BaseLayout from './BaseLayout.astro';
-import LangNav from '../components/LangNav.astro';
-import Wordmark from '../components/Wordmark.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import Header from '../components/Header.astro';
 import type { MarkdownHeading } from 'astro';
 import { langs, ui, useTranslations, type Lang } from '../i18n';
 
@@ -18,36 +16,41 @@ const hrefs = paths ?? (Object.fromEntries(langs.map((l) => [l, ui[l].privacyPat
 const urls = Object.fromEntries(langs.map((l) => [l, new URL(hrefs[l], Astro.site).href])) as Record<Lang, string>;
 const t = useTranslations(lang);
 
-// Index from the numbered sections ("## 1. Quiénes somos"): number in mono, title beside it.
+// Index from the numbered sections ("## 1. Quiénes somos"): number, then the title beside it.
 const toc = (Astro.props.headings as MarkdownHeading[])
   .filter((h) => h.depth === 2)
   .map((h) => {
     const [, num = '', text = h.text] = h.text.match(/^(\d+)\.\s+(.*)$/) ?? [];
     return { slug: h.slug, num, text };
   });
+
+// On phones the index goes after the title and date, so the text is split before its first section.
+const html = await Astro.slots.render('default');
+const cut = html.indexOf('<h2');
+const opening = html.slice(0, cut);
+const sections = html.slice(cut);
 ---
 
-<BaseLayout lang={lang} title={`${title} · Solotvj`} description={description} urls={urls}>
-  <header class="top">
-    <a href={getRelativeLocaleUrl(lang)} class="home" aria-label="Solotvj"><Wordmark /></a>
-  </header>
-  <LangNav lang={lang} hrefs={hrefs} />
+<BaseLayout lang={lang} title={`${title} | Solotvj`} description={description} urls={urls}>
+  <Header lang={lang} hrefs={hrefs} />
 
-  <div class="page">
-    <nav class="toc" aria-label={t('tocLabel')}>
-      <!-- Phones: collapsed above the text. Wide screens: the sticky list below. -->
-      <details class="toc-mobile">
-        <summary class="label">{t('tocLabel')}</summary>
-        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}><span class="num">{h.num}</span>{h.text}</a></li>)}</ol>
-      </details>
+  <div class="layout">
+    <nav class="toc side" aria-label={t('tocLabel')}>
       <div class="toc-desktop">
         <p class="label">{t('tocLabel')}</p>
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}><span class="num">{h.num}</span>{h.text}</a></li>)}</ol>
       </div>
     </nav>
 
-    <main class="body prose">
-      <slot />
+    <main>
+      <div class="prose" set:html={opening} />
+      <nav class="toc inline" aria-label={t('tocLabel')}>
+        <details class="toc-mobile">
+          <summary class="label">{t('tocLabel')}</summary>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}><span class="num">{h.num}</span>{h.text}</a></li>)}</ol>
+        </details>
+      </nav>
+      <div class="prose" set:html={sections} />
     </main>
   </div>
 </BaseLayout>
@@ -102,38 +105,19 @@ const toc = (Astro.props.headings as MarkdownHeading[])
 </script>
 
 <style>
-  .top {
-    display: flex;
-    align-items: center;
-    height: 64px;
-    padding: 0 var(--space-6);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .home {
-    display: inline-block;
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-  }
-
-  .home :global(.stv-wordmark) {
-    font-size: 32px;
-  }
-
-  .page {
+  .layout {
     box-sizing: border-box;
     flex: 1;
     display: grid;
     width: 100%;
-    max-width: 1120px;
+    max-width: calc(var(--page) + 2 * var(--gutter));
     margin: 0 auto;
-    padding: var(--space-10) var(--space-6) var(--space-16);
+    padding: var(--space-10) var(--gutter) var(--space-24);
   }
 
   main {
     min-width: 0;
-    max-width: 720px;
-    color: var(--ink-muted);
+    max-width: 640px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -160,9 +144,9 @@ const toc = (Astro.props.headings as MarkdownHeading[])
     gap: var(--space-2);
     padding: 6px var(--space-2);
     border-left: 1px solid var(--line);
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 21px;
+    color: var(--ink-soft);
     text-decoration: none;
   }
 
@@ -171,53 +155,51 @@ const toc = (Astro.props.headings as MarkdownHeading[])
   }
 
   .toc a[aria-current] {
-    border-left-color: var(--accent);
+    border-left-color: var(--blue);
     color: var(--ink);
   }
 
   .toc .num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-subtle);
+    color: var(--ink-soft);
   }
 
   .toc a[aria-current] .num {
-    color: var(--accent);
+    color: var(--blue);
   }
 
   .toc .label {
     margin: 0;
-    color: var(--ink-subtle);
+    font-weight: 600;
   }
 
   .toc-mobile {
-    margin-bottom: var(--space-10);
+    margin-top: var(--space-6);
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--surface-100);
+    border-radius: var(--radius);
+    background: var(--pale);
   }
 
   .toc-mobile summary {
     padding: var(--space-4);
     cursor: pointer;
-    color: var(--ink-muted);
   }
 
   .toc-mobile ol {
     padding: 0 var(--space-4) var(--space-4);
   }
 
-  .toc-desktop {
+  /* One index at a time; the whole nav is hidden so screen readers don't meet an empty one. */
+  .side {
     display: none;
   }
 
   @media (min-width: 960px) {
-    .page {
+    .layout {
       grid-template-columns: 260px minmax(0, 1fr);
       gap: var(--space-16);
     }
 
-    .toc-mobile {
+    .inline {
       display: none;
     }
 
@@ -225,6 +207,7 @@ const toc = (Astro.props.headings as MarkdownHeading[])
     .toc-desktop {
       display: grid;
       gap: var(--space-4);
+      grid-template-rows: auto minmax(0, 1fr);
       max-height: calc(100svh - 2 * var(--space-10));
     }
 
@@ -233,23 +216,18 @@ const toc = (Astro.props.headings as MarkdownHeading[])
       overscroll-behavior: contain;
     }
 
+    /* Inside the link, because the scrolling list would cut it off. */
+    .toc-desktop a:focus-visible {
+      outline-offset: -3px;
+    }
+
     /* Follows the scroll. */
-    .toc {
+    .side {
+      display: block;
       align-self: start;
       position: sticky;
       top: var(--space-10);
     }
-  }
-
-  /* Markdown output has no classes, so the type classes from tokens.css are mirrored on its elements. */
-  .prose :global(h1) {
-    margin: 0 0 var(--space-6);
-    font-family: var(--font-display);
-    font-size: clamp(44px, 6vw + 20px, 72px);
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--ink);
   }
 
   /* Sections separated by a hairline; the source's --- dividers are hidden to avoid doubling it. */
@@ -257,19 +235,14 @@ const toc = (Astro.props.headings as MarkdownHeading[])
     margin: var(--space-16) 0 var(--space-4);
     padding-top: var(--space-10);
     border-top: 1px solid var(--line);
-    font-size: 24px;
-    line-height: 32px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
+    font-size: 26px;
+    line-height: 34px;
   }
 
   .prose :global(h3) {
     margin: var(--space-10) 0 var(--space-2);
-    font-size: 18px;
-    line-height: 26px;
-    font-weight: 500;
-    color: var(--ink);
+    font-size: 20px;
+    line-height: 28px;
   }
 
   .prose :global(p),
@@ -282,14 +255,7 @@ const toc = (Astro.props.headings as MarkdownHeading[])
     margin-bottom: var(--space-2);
   }
 
-  .prose :global(strong) {
-    font-weight: 500;
-    color: var(--ink);
-  }
-
   .prose :global(a) {
-    color: var(--accent);
-    text-underline-offset: 3px;
     overflow-wrap: anywhere;
   }
 
@@ -302,39 +268,32 @@ const toc = (Astro.props.headings as MarkdownHeading[])
     margin: 0 0 var(--space-4);
     padding: var(--space-4) var(--space-6);
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--surface-100);
+    border-radius: var(--radius);
+    background: var(--pale);
   }
 
   .prose :global(blockquote p:last-child) {
     margin: 0;
   }
 
-  /* Mirrors the design system's Table (bundle.css .stv-table); display:block lets it scroll sideways on narrow screens. */
+  /* display:block lets it scroll sideways on narrow screens. */
   .prose :global(table) {
     display: block;
     overflow-x: auto;
     margin: 0 0 var(--space-6);
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     border-collapse: collapse;
-    background: var(--surface-100);
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink);
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .prose :global(th) {
     padding: 10px var(--space-4);
     text-align: left;
     vertical-align: bottom;
-    background: var(--surface-200);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+    background: var(--pale);
+    font-weight: 700;
     border-bottom: 1px solid var(--line);
   }
 
@@ -350,6 +309,6 @@ const toc = (Astro.props.headings as MarkdownHeading[])
   }
 
   .prose :global(em) {
-    color: var(--ink-subtle);
+    color: var(--ink-soft);
   }
 </style>
