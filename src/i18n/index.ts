@@ -12,7 +12,7 @@ export const langs = Object.keys(ui) as Lang[];
 // Legal details for business verification (Meta). Same text in every language, so not translated.
 export const legal = {
   brand: 'Solotvj',
-  note: 'Solotvj es un servicio comercializado por Tomás Villanueva Jousset',
+  note: 'Solotvj es el nombre comercial de Tomás Villanueva Jousset.',
   noteLang: 'es-AR',
   email: 'ventas@solotvj.com.ar',
   whatsapp: '+54 11 7812-1723',

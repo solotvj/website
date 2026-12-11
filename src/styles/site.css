@@ -1,0 +1,164 @@
+/* The whole site's look: dot-grid paper that turns into an editor. See DESIGN.md. */
+@font-face { font-family: 'Onest'; font-weight: 100 900; font-display: swap; src: url('../fonts/onest.woff2') format('woff2'); }
+
+:root {
+  /* Paper */
+  --paper: #fcfdfd;
+  --dot: #c5ced8;
+  --ink: #1d2024;
+  --ink-soft: #5d646c;
+  --blue: #1f4fd0;
+  --blue-deep: #173ca0;
+  --pale: #f0f3f6;
+  --line: #d5dce3;
+  /* Screen: an editor's colours, each with one job */
+  --screen: #14181e;
+  --screen-panel: #1d232c;
+  --screen-line: #353e4a;
+  --screen-text: #d7dde5;
+  --screen-soft: #8b95a3;
+  --screen-heading: #f0c674;
+  --screen-key: #cfa8f7;
+  --screen-link: #8db4ff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* One cell of the dot grid. The paper, the growing dots and the screen all share it. */
+  --cell: 20px;
+  --gutter: clamp(20px, 7.8vw, 112px);
+  --page: 1216px;
+  --radius: 6px;
+}
+
+/* The font is set here and the figures on body: in one rule the minifier puts `font` last, which resets them. */
+html {
+  font: 400 19px/30px 'Onest', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink-soft) var(--pale);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 var(--space-6);
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+/* A plain page: one column of text. Long reading gets clean paper, without dots. */
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-10) var(--gutter) var(--space-24);
+}
+
+.page > * {
+  max-width: 640px;
+}
+
+.page h2 {
+  margin-top: var(--space-16);
+}
+
+/* Dots are laid from the bottom left, so they meet the growing ones exactly. They run up behind the header as one grid. */
+.dots {
+  position: relative;
+}
+
+.dots::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -200px 0 0;
+  background: radial-gradient(circle, var(--dot) 0.9px, transparent 1.6px) 0 100% / var(--cell) var(--cell);
+}
+
+/* Small text on the dots sits on a clean patch of paper. */
+.clean {
+  width: fit-content;
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--space-2) var(--paper);
+}
+
+.screen {
+  background: var(--screen);
+  color: var(--screen-text);
+}
+
+.screen a {
+  color: var(--screen-link);
+}
+
+.screen :focus-visible {
+  outline-color: var(--screen-link);
+}
+
+.screen ::selection {
+  background: var(--screen-link);
+  color: var(--screen);
+}

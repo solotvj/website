@@ -7,8 +7,8 @@ description: Cómo Solotvj trata los datos personales en su servicio de asistent
 
 # Política de privacidad
 
-**Última actualización:** 26 de octubre de 2026\
-**Versión:** 2.6
+**Última actualización:** 11 de diciembre de 2026\
+**Versión:** 2.7
 
 ---
 
@@ -317,7 +317,6 @@ no usar los datos para fines propios ni para entrenar modelos:
 | Proveedor | Para qué | Qué recibe |
 |---|---|---|
 | **GitHub, Inc. (GitHub Pages)** | Alojamiento de https://solotvj.com.ar | Dirección IP y datos de la solicitud de cada visita, en sus registros de servidor |
-| **Google LLC (Google Fonts)** | Provisión de las tipografías del sitio | Dirección IP del visitante |
 
 
 ### 8.3 Divulgación por requerimiento legal

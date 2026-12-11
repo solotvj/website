@@ -8,49 +8,47 @@ web
 
 ## Users
 
-Owners of small businesses in Argentina, usually reading on a phone, who have a concrete problem: messages they cannot answer at all hours, or a rental shop run on paper and spreadsheets. On the site they should recognise their problem, choose the product that solves it, and write to Solotvj on WhatsApp. A second, smaller audience is a business that wants software built to order.
+People and small businesses, mostly in Argentina and often on a phone, who may need software built. They want to know what Solotvj is, how working together goes and how to write. A second group reads the legal pages: assistant customers, and Meta when it verifies the business.
 
 ## Product Purpose
 
-The public website of Solotvj, a small studio that designs, builds and operates software. It presents what Solotvj sells and turns a visitor into a WhatsApp conversation. Success is a business owner writing to Solotvj about one of the products.
+The public website of Solotvj, a small studio that designs, builds and operates software. It states plain information and does not sell (decided 2026-12-10). Success is a visitor who understands what Solotvj does and knows how to write to it.
 
 ## Positioning
 
-Solotvj builds and operates its own products, so what a visitor sees working is what they get. Today it sells two products and takes custom work:
+Solotvj develops software to order and operates what it builds. Talking a problem over costs nothing, and when something cheaper or free already solves it, Solotvj says so. It also runs a WhatsApp assistant for businesses, which answers the usual questions at any hour and hands the chat to a person when needed; the site mentions it once, without pitching it.
 
-- the WhatsApp assistant, which answers a business's usual questions at any hour and hands the chat to a person when needed;
-- the rental system, for rental shops in Argentina: a booking site, stock, payments with Mercado Pago and invoices through ARCA;
-- software built to order for a client.
+The rental system was retired from the site on 2026-12-10.
 
 ## Operating Context
 
 - Static Astro site at solotvj.com.ar, deployed to GitHub Pages on every push to `main`.
-- Spanish (Argentine voseo) is the default language; English mirrors the homepage. `/precios` and `/alquileres` are Spanish only.
+- Spanish (Argentine voseo) is the default language; English mirrors the homepage, `/asistente` and the legal pages. `/precios` and `/baja` are Spanish only.
 - The contact channel is WhatsApp, with email as the alternative. There is no sign-up on the site.
-- The homepage becomes the studio's page; the WhatsApp assistant's current homepage moves whole to `/asistente` (decided 2026-11-16).
 
 ## Capabilities and Constraints
 
-- The assistant's pricing and its calculator live at `/precios`; prices are in US dollars.
-- The rental system has no public sign-up address and no published price yet.
-- Upcoming for the rental system, not available today: the WhatsApp assistant taking bookings, and an MCP connector.
-- Legal pages (privacy, terms, data processing, cancellation) must keep working and keep the site's header and footer.
+- Meta uses the privacy policy and the terms. `/privacidad`, `/privacy`, `/terminos`, `/terms`, `/anexo-datos`, `/data-processing` and `/baja` keep their addresses, and their text changes only when the user asks.
+- The terms (section 5) say current prices are those published at `/precios`, so that page stays. Prices are in US dollars, billed in pesos.
+- `/alquileres` redirects to the homepage.
 
 ## Brand Commitments
 
-- The name is written **Solotvj**; the wordmark is the name in Barlow Condensed with a blue full stop. There is no logo mark yet.
-- The Solotvj design system (`design-system/`) is binding: its tokens, its voice (we and you, sentence case, no emoji, no exclamation marks, no hype words) and its two modes. Marketing pages may use Expressive mode; legal pages stay calm.
+- The name is written **Solotvj**, set in Onest Bold. There is no logo mark.
+- Voice: "we" and "you", sentence case, no emoji, no exclamation marks, no hype words, no slogans.
+- The look is notebook paper whose dots turn into a code editor, described in DESIGN.md and steered by the user on 2026-12-10. Sober, with no visible code. It replaced a door plate the user found too impersonal. `design-system/` no longer applies to this site.
 - Fixed customer-facing terms: *conversación*, *pasada a tu equipo*, *modo prueba*.
 
 ## Evidence on Hand
 
-- The products themselves: the assistant's example conversation and hour slider on the current homepage, the rental system's demo video and poster (`public/alquileres/`), and screens of both.
-- How Solotvj works: it builds and operates what it sells, prices are published, and a person takes over a chat when needed.
-- There are no customer names, logos, testimonials or usage figures to show. Future work must not invent any.
+- The WhatsApp assistant, which Solotvj built and operates. It is finished and functional; as of 2026-12-10 some businesses are trying it in shadow mode and none use it in production yet.
+- Past projects, supplied by the user on 2026-12-10: Jumping Ushuaia (equipment reservations, public site and back office, built from scratch because their old system did not quite meet their needs; it streamlines their workflow), the UNTDF bioimpedance laboratory (website and Directus CMS, mainly for congresses, which they began in 2026 and had nowhere to show; its site was down that day, and the user chose to link it anyway) and MechaniKOI (website and SEO for an indie videogame studio, to widen its internet presence).
+- There are no other customer names, and no logos, testimonials or usage figures to show. Future work must not invent any.
 
 ## Product Principles
 
-- Show the product working instead of describing it.
-- One next step everywhere: write to us on WhatsApp.
-- Claim only what a product does today; mark what is coming as coming.
-- A visitor with one problem should find their product in one screen.
+- State, don't sell.
+- Don't dress things up. Say nothing twice.
+- If a sentence does not inform, leave it out.
+- Claim only what exists today.
+- The way to write to us is always visible.

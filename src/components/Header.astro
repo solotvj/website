@@ -1,0 +1,78 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { langs, ui, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** This page in each language. Leave out on pages that exist in one language only. */
+  hrefs?: Record<Lang, string>;
+}
+
+const { lang, hrefs } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<header>
+  <a class="home clean" href={getRelativeLocaleUrl(lang)}><span>S</span>olotvj</a>
+  {
+    hrefs && (
+      <nav aria-label={t('langNav')}>
+        {langs
+          .filter((l) => l !== lang)
+          .map((l) => (
+            <a class="clean" href={hrefs[l]} hreflang={ui[l].htmlLang} lang={ui[l].htmlLang}>
+              {ui[l].name}
+            </a>
+          ))}
+      </nav>
+    )
+  }
+</header>
+
+<style>
+  header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 56px) var(--gutter) var(--space-4);
+  }
+
+  @media (max-height: 760px) {
+    header {
+      padding-top: var(--space-4);
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-soft);
+  }
+
+  .home {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* The favicon's line under the S. */
+  .home span {
+    position: relative;
+  }
+
+  .home span::after {
+    content: '';
+    position: absolute;
+    inset: auto -0.03em -0.02em;
+    height: 0.1em;
+    border-radius: 0.05em;
+    background: var(--blue);
+  }
+</style>

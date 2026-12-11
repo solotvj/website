@@ -1,151 +1,107 @@
 ---
-import Wordmark from './Wordmark.astro';
 import { legal, whatsappUrl, useTranslations, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  /** Below the homepage's editor: a lighter panel with a line above, so it reads as a separate part. */
+  panel?: boolean;
 }
 
-const t = useTranslations(Astro.props.lang);
+const { lang, panel } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<footer>
-  <div class="main">
-    <!-- The wordmark, with ARCA's Data Fiscal beside it. -->
-    <div class="brand-block">
-      <div class="name">
-        <Wordmark class="brand" />
-        <p class="say">{t('sayIt')}</p>
-      </div>
-      <!-- ARCA's Data Fiscal (form F960/NM), as ARCA issues it. The link redirects to https; the image is loaded over https. -->
-      <a class="data-fiscal" href="http://qr.afip.gob.ar/?qr=zcNxLI9w2PbVkd5sgKuBAw,," target="_F960AFIPInfo" rel="noopener">
-        <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" width="239" height="327" alt="Data Fiscal (ARCA)" loading="lazy" />
-      </a>
-    </div>
-    <address>
-      <p>
-        <span class="label">WhatsApp</span>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">{legal.whatsapp}</a>
-      </p>
-      <p>
-        <span class="label">{t('email')}</span>
+<footer class:list={['screen', { panel }]}>
+  <div class="in">
+    <div class="who">
+      <p><strong>Solotvj</strong><br />{t('sayIt')}</p>
+      <address>
+        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp {legal.whatsapp}</a>
         <a href={`mailto:${legal.email}`}>{legal.email}</a>
-      </p>
-    </address>
-  </div>
-
-  <div class="legal small">
-    <p lang={legal.noteLang}>{legal.note}</p>
-    <p class="links">
+      </address>
       <a href={t('privacyPath')}>{t('privacyLink')}</a>
+    </div>
+    <div class="links">
+      <!-- These apply to the assistant only. They stay on every page: the law wants both buttons in plain sight on the homepage. -->
+      <strong>{t('agent')}</strong>
       <a href={t('termsPath')}>{t('termsLink')}</a>
       <a href="/baja" hreflang="es">{t('cancelLink')}</a>
       <a href="/baja#arrepentimiento" hreflang="es">{t('withdrawLink')}</a>
-    </p>
+    </div>
+    <!-- ARCA's Data Fiscal (form F960/NM), as ARCA issues it. The link redirects to https; the image is loaded over https. -->
+    <a class="data-fiscal" href="http://qr.afip.gob.ar/?qr=zcNxLI9w2PbVkd5sgKuBAw,," target="_F960AFIPInfo" rel="noopener">
+      <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" width="239" height="327" alt="Data Fiscal (ARCA)" loading="lazy" />
+    </a>
+    <p class="note" lang={legal.noteLang}>{legal.note}</p>
   </div>
 </footer>
 
 <style>
   footer {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .panel {
+    border-top: 1px solid var(--screen-line);
+    background: var(--screen-panel);
+  }
+
+  .in {
     box-sizing: border-box;
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 var(--space-6);
-    color: var(--ink-muted);
-  }
-
-  /* Under a page in the bold style the footer lines up with that page's column. */
-  :global(.loca) + footer {
-    max-width: 1200px;
-    padding-inline: clamp(16px, 4vw, 32px);
-  }
-
-  .main,
-  .legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-6);
-    border-top: 1px solid var(--line);
-  }
-
-  .main {
-    align-items: flex-start;
-    padding: var(--space-10) 0;
-  }
-
-  /* :global because the span lives in Wordmark's scope. */
-  .main :global(.brand) {
-    font-size: 32px;
-  }
-
-  address {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6) var(--space-10);
-    font-style: normal;
-  }
-
-  address p {
     display: grid;
-    gap: var(--space-1);
-  }
-
-  address .label {
-    color: var(--ink-subtle);
-  }
-
-  address a {
-    color: var(--ink);
-  }
-
-  .legal {
-    align-items: center;
-    padding: var(--space-6) 0;
-    color: var(--ink-subtle);
+    gap: var(--space-6) var(--space-10);
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--space-10) var(--gutter);
   }
 
   p {
     margin: 0;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .brand-block {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  .name {
+  address,
+  .links {
     display: grid;
-    gap: var(--space-1);
+    align-content: start;
+    justify-items: start;
+    font-style: normal;
   }
 
-  .say {
-    font-size: 14px;
-    color: var(--ink-subtle);
+  .who a,
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .data-fiscal {
+    align-self: start;
+    justify-self: start;
   }
 
   .data-fiscal img {
     display: block;
     width: auto;
-    height: 48px;
+    height: 72px;
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
+  .note {
+    color: var(--screen-soft);
+  }
+
+  @media (min-width: 700px) {
+    .in {
+      grid-template-columns: 1fr 1fr auto;
+    }
+
+    .note {
+      grid-column: 1 / -1;
+    }
+
+    .who a,
+    .links a {
+      min-height: 32px;
+    }
   }
 </style>

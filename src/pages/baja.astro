@@ -2,9 +2,7 @@
 // Cancellation and withdrawal buttons (terms §4 and §9; Ley 24.240 art. 10 ter, Res. 424/2020).
 // Both requests go to a person by WhatsApp or email; we confirm with a reference number within 24 h.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Wordmark from '../components/Wordmark.astro';
-import Button from '../components/Button.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import Header from '../components/Header.astro';
 import { legal, whatsappUrl } from '../i18n';
 
 // Spanish only: every language's alternate is this page.
@@ -42,91 +40,62 @@ const requests = [
 <BaseLayout
   lang="es"
   urls={{ es: page, en: page }}
-  title="Baja y arrepentimiento · Solotvj"
+  title="Baja y arrepentimiento | Solotvj"
   description="Pedí la baja del servicio o revocá la contratación, por WhatsApp o por correo."
 >
-  <header class="top">
-    <a href={getRelativeLocaleUrl('es')} class="home" aria-label="Solotvj"><Wordmark /></a>
-  </header>
+  <Header lang="es" />
 
-  <main>
-    <h1 class="display">Baja y arrepentimiento</h1>
-    <p class="body lede">
+  <main class="page">
+    <h1>Baja y arrepentimiento</h1>
+    <p>
       Pedilo por el medio que prefieras, sin dar motivos. Te confirmamos el pedido con un número de trámite
       dentro de las 24 horas.
     </p>
 
     {requests.map((r) => (
       <section id={r.id} class="request" aria-labelledby={`${r.id}-title`}>
-        <h2 id={`${r.id}-title`} class="heading">{r.title}</h2>
-        {r.body.map((p) => <p class="body muted">{p}</p>)}
+        <h2 id={`${r.id}-title`}>{r.title}</h2>
+        {r.body.map((p) => <p>{p}</p>)}
         <div class="actions">
-          <Button href={whatsappUrl(r.wa)} variant="secondary" target="_blank" rel="noopener">{r.cta[0]}</Button>
-          <Button href={mail(r.subject, r.wa)} variant="secondary">{r.cta[1]}</Button>
+          <a class="btn" href={whatsappUrl(r.wa)} target="_blank" rel="noopener">{r.cta[0]}</a>
+          <a class="btn" href={mail(r.subject, r.wa)}>{r.cta[1]}</a>
         </div>
-        <p class="small"><a href={r.terms}>Ver las condiciones en los términos</a></p>
+        <p><a href={r.terms}>Ver las condiciones en los términos</a></p>
       </section>
     ))}
   </main>
 </BaseLayout>
 
 <style>
-  .top {
-    display: flex;
-    align-items: center;
-    height: 64px;
-    padding: 0 var(--space-6);
-    border-bottom: 1px solid var(--line);
-  }
-  .home {
-    display: inline-block;
-    text-decoration: none;
-  }
-  .home :global(.stv-wordmark) {
-    font-size: 32px;
-  }
-
-  main {
-    box-sizing: border-box;
-    flex: 1;
-    width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: var(--space-10) var(--space-4) var(--space-16);
-  }
-  h1 {
-    margin: 0 0 var(--space-4);
-    font-size: clamp(40px, 6vw + 16px, 56px);
-  }
-  p {
-    margin: 0;
-  }
-  .lede,
-  .muted {
-    color: var(--ink-muted);
-  }
-
   .request {
-    display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-10);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--line);
     scroll-margin-top: var(--space-6);
-  }
-  .request h2 {
-    margin: 0;
   }
 
   .actions {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-6) var(--space-4);
   }
-  @media (min-width: 640px) {
-    .actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-    }
+
+  .btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--blue);
+    color: var(--paper);
+  }
+
+  .btn:active {
+    background: var(--blue-deep);
   }
 </style>
